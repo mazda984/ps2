@@ -1,0 +1,510 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+    font-family: "Arial Narrow", Arial, sans-serif;
+    font-weight: 700;
+    color: #fff;
+    -webkit-user-select: none;
+    user-select: none;
+    /* Added black outline to all text */
+    text-shadow: 
+        -1px -1px 0 #000,  
+         1px -1px 0 #000,
+        -1px  1px 0 #000,
+         1px  1px 0 #000,
+         0px  1px 0 #000,
+         0px -1px 0 #000,
+        -1px  0px 0 #000,
+         1px  0px 0 #000;
+}
+
+#glCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.screen-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    transition: opacity 1.0s ease-in-out;
+}
+
+.inactivity-text {
+    position: fixed;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    text-transform: uppercase;
+    transition: opacity 1.0s ease-in-out;
+    animation: pulse-text 2s infinite ease-in-out;
+}
+
+@keyframes pulse-text {
+    0%, 100% { color: rgba(255, 255, 255, 0.4); }
+    50% { color: rgba(255, 255, 255, 0.8); }
+}
+
+/* --- MAIN MENU SHIFT --- */
+.menu-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    /* Shift content to the right side */
+    padding-left: 35%; 
+}
+
+.menu-item {
+    font-size: 3.2rem;
+    font-weight: 700;
+    margin: -5px 0;
+    color: rgba(180, 180, 180, 0.4);
+    pointer-events: none;
+    text-align: center;
+    letter-spacing: -1px;
+    transition: color 0.15s ease;
+}
+
+#ui-layer.active .menu-item {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.menu-item.selected {
+    color: #00d2ff;
+}
+
+.footer {
+    position: absolute;
+    bottom: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 2rem;
+    color: #bbb;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #111;
+    border: 2px solid #333;
+    box-shadow: inset 0 0 4px rgba(0,0,0,0.8);
+    box-sizing: border-box;
+}
+
+.svg-icon {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.icon.cross {
+    color: #8fa1ff;
+}
+
+.icon.triangle {
+    color: #61ff9c;
+}
+
+.icon.circle {
+    color: #ff5e5e;
+}
+
+.icon.square {
+    color: #ff8df1;
+}
+
+.label {
+    text-transform: capitalize;
+    letter-spacing: 1px;
+}
+
+/* Browser Screen Styles */
+.browser-view {
+    background: radial-gradient(circle at 50% 40%, #777 0%, #222 100%);
+    justify-content: flex-start;
+}
+
+.browser-header {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    padding: 30px 50px;
+    box-sizing: border-box;
+}
+
+.ps2-logo {
+    font-size: 3.2rem;
+    font-weight: 900;
+    letter-spacing: -2.5px;
+    color: #fff;
+    opacity: 0.9;
+}
+
+.no-data-msg {
+    font-size: 3.5rem;
+    color: #bbb;
+    letter-spacing: -1px;
+    text-align: center;
+}
+
+.browser-orb {
+    position: absolute;
+    top: 22%;
+    left: 55%;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 25px 8px #fff, 0 0 50px 15px rgba(255,255,255,0.4);
+    opacity: 0.9;
+    animation: orb-flicker 4s infinite ease-in-out;
+}
+
+@keyframes orb-flicker {
+    0%, 100% { opacity: 0.7; transform: scale(0.9); }
+    50% { opacity: 1.0; transform: scale(1.1); }
+}
+
+.browser-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* Games list inside browser */
+.game-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+    align-items: flex-start;
+    width: 55%;
+    padding-left: 35%;
+    box-sizing: border-box;
+}
+.game-entry {
+    font-size: 2.6rem;
+    color: #ddd;
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.02);
+    border-radius: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, transform 0.08s ease;
+}
+.game-entry:hover {
+    background: rgba(255,255,255,0.04);
+    transform: translateX(6px);
+}
+.game-entry .meta {
+    font-size: 1.2rem;
+    color: #aab;
+    margin-top: 4px;
+}
+
+/* System Config Styles */
+.system-config-view {
+    justify-content: space-between;
+    padding: 40px 60px;
+    box-sizing: border-box;
+    transition: padding 0.5s ease-in-out, opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Aspect Ratio Borders */
+body::before, body::after {
+    content: '';
+    position: fixed;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: #000;
+    z-index: 5; /* Behind UI elements */
+    transition: height 0.5s ease-in-out;
+    pointer-events: none;
+}
+body::before { top: 0; }
+body::after { bottom: 0; }
+
+body.ratio-4-3::before, body.ratio-4-3::after {
+    height: 12.5vh;
+}
+
+body.ratio-16-9::before, body.ratio-16-9::after {
+    height: 8.5vh;
+}
+
+/* Move UI elements based on borders */
+
+
+body.ratio-16-9 .system-config-view .config-header { 
+    transform: translateY(8.5vh); 
+}
+body.ratio-16-9 .system-config-view .footer { 
+    transform: translateY(-8.5vh); 
+}
+
+.config-header, .footer {
+    transition: transform 0.5s ease-in-out, opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.config-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.config-time-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sun-icon {
+    font-size: 1.6rem;
+}
+
+/* --- SYSTEM CONFIG SHIFT --- */
+.config-content {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+    /* Shift content to the right side */
+    padding-left: 35%;
+    padding-right: 0;
+    box-sizing: border-box;
+}
+
+.config-title {
+    font-size: 4.2rem;
+    color: #e5ff00;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+}
+
+.config-items-viewport {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.config-item-wrapper {
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.config-item-wrapper.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.config-label-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: -5px;
+}
+
+.config-label {
+    font-size: 3.6rem;
+    color: #666; /* Darker unselected focus */
+    letter-spacing: -1px;
+    transition: color 0.15s ease;
+}
+
+.config-item-wrapper.active .config-label {
+    color: #00d2ff;
+}
+
+.config-item-wrapper.active.editing .config-label {
+    color: #fff;
+}
+
+.config-value {
+    font-size: 4.2rem;
+    color: #555; /* Inactive values are much darker */
+    letter-spacing: -1px;
+    transition: color 0.15s ease;
+}
+
+.config-item-wrapper.active .config-value {
+    color: #bbb; /* Focused but not editing */
+}
+
+.config-item-wrapper.active.editing .config-value {
+    color: #666;
+}
+
+.screen-size-selector {
+    display: flex;
+    gap: 20px;
+}
+
+.size-opt {
+    display: none;
+    color: #555;
+    transition: color 0.15s ease;
+}
+
+.size-opt.selected {
+    display: inline-block;
+}
+
+.config-item-wrapper.active .size-opt.selected {
+    color: #bbb;
+}
+
+.config-item-wrapper.active.editing .size-opt {
+    display: inline-block;
+}
+
+.config-item-wrapper.active.editing .size-opt.selected {
+    color: #00d2ff; /* Only active option is blue while editing */
+}
+
+.clock-part {
+    display: inline-block;
+    padding: 0 4px;
+    transition: color 0.2s;
+    cursor: pointer;
+}
+
+.clock-part.editing {
+    color: #00d2ff;
+}
+
+.adjustment-arrows {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.8rem;
+    color: #888;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.config-item-wrapper.active .adjustment-arrows {
+    opacity: 1;
+}
+
+.adjustment-arrows span {
+    line-height: 0.8;
+    animation: arrow-pulse 2s infinite ease-in-out;
+}
+
+@keyframes arrow-pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1.0; }
+}
+
+.system-config-view.display-mode .config-header,
+.system-config-view.display-mode .config-content,
+.system-config-view.display-mode .footer-item:not(#config-display-btn) {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#config-display-btn {
+    transition: opacity 0.4s ease-in-out;
+}
+
+#config-display-btn.cooldown {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.system-config-view .config-header,
+.system-config-view .config-content,
+.system-config-view .footer-item {
+    transition: transform 0.5s ease-in-out, opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mobile specific tweaks - RESETS THE SHIFT */
+@media (max-width: 600px) {
+    .menu-container {
+        padding-left: 0;
+        align-items: center;
+        margin-top: 40px;
+    }
+    
+    .config-content {
+        padding-left: 0;
+    }
+
+    .menu-item {
+        font-size: 2rem;
+    }
+    .footer {
+        bottom: 40px;
+        gap: 30px;
+    }
+    .footer-item {
+        font-size: 1.2rem;
+    }
+    .icon {
+        width: 24px;
+        height: 24px;
+        font-size: 0.8rem;
+    }
+}

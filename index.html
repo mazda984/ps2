@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PS2 Home Screen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="glCanvas"></canvas>
+    
+
+    <div id="inactivity-prompt" class="inactivity-text" style="display: none;">Interact with the Screen!</div>
+
+    <div id="ui-layer" class="screen-layer" style="opacity: 0; pointer-events: none; visibility: hidden;">
+        <div class="menu-container">
+            <div class="menu-item selected" data-index="0">
+                <span class="text">Browser</span>
+            </div>
+            <div class="menu-item" data-index="1">
+                <span class="text">System Configuration</span>
+            </div>
+            <div class="menu-item" data-index="2">
+                <span class="text">Games</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-item">
+                <span class="icon cross"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span>
+                <span class="label">Enter</span>
+            </div>
+            <div class="footer-item">
+                <span class="icon triangle"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 6l7 12H5z" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/></svg></span>
+                <span class="label">Version</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="system-config-layer" class="screen-layer system-config-view" style="display: none; opacity: 0; pointer-events: none;">
+        <div class="config-header">
+            <div class="config-date-top">01/09/2026</div>
+            <div class="config-time-top">
+                <span class="sun-icon">☼</span>
+                <span class="time-text">7:55:45 PM</span>
+            </div>
+        </div>
+
+        <div class="config-content">
+            <div class="config-title">System Configuration</div>
+            <div id="config-items-container" class="config-items-viewport">
+                <!-- Items will be injected or transitioned here -->
+                <div class="config-item-wrapper active" data-id="clock">
+                    <div class="config-label-container">
+                        <div class="config-label">Clock Adjustment</div>
+                        <div class="adjustment-arrows">
+                            <span class="arrow-up">▲</span>
+                            <span class="arrow-down">▼</span>
+                        </div>
+                    </div>
+                    <div class="config-value clock-display">
+                        <span class="clock-part" data-unit="month">01</span>/<span class="clock-part" data-unit="day">09</span>/<span class="clock-part" data-unit="year">2026</span>
+                        &nbsp;
+                        <span class="clock-part" data-unit="hour">07</span>:<span class="clock-part" data-unit="minute">55</span>:<span class="clock-part" data-unit="second">45</span>
+                        <span class="clock-part" data-unit="ampm">PM</span>
+                    </div>
+                </div>
+                <div class="config-item-wrapper" data-id="screen">
+                    <div class="config-label-container">
+                        <div class="config-label">Screen Size</div>
+                        <div class="adjustment-arrows">
+                            <span class="arrow-up">▲</span>
+                            <span class="arrow-down">▼</span>
+                        </div>
+                    </div>
+                    <div class="config-value screen-size-selector">
+                        <span class="size-opt" data-size="4:3">4:3</span>
+                        <span class="size-opt" data-size="Full">Full</span>
+                        <span class="size-opt" data-size="16:9">16:9</span>
+                    </div>
+                </div>
+                <div class="config-item-wrapper" data-id="language">
+                    <div class="config-label-container">
+                        <div class="config-label">Language</div>
+                        <div class="adjustment-arrows">
+                            <span class="arrow-up">▲</span>
+                            <span class="arrow-down">▼</span>
+                        </div>
+                    </div>
+                    <div class="config-value">English</div>
+                </div>
+                <div class="config-item-wrapper" data-id="video">
+                    <div class="config-label-container">
+                        <div class="config-label">Video Output</div>
+                        <div class="adjustment-arrows">
+                            <span class="arrow-up">▲</span>
+                            <span class="arrow-down">▼</span>
+                        </div>
+                    </div>
+                    <div class="config-value">RGB</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-item" id="config-display-btn" style="cursor: pointer; pointer-events: auto;">
+                <span class="icon square"><svg class="svg-icon" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/></svg></span>
+                <span class="label">Display</span>
+            </div>
+            <div class="footer-item">
+                <span class="icon cross"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span>
+                <span class="label">Enter</span>
+            </div>
+            <div class="footer-item">
+                <span class="icon circle"><svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="3" fill="none"/></svg></span>
+                <span class="label">Back</span>
+            </div>
+            <div class="footer-item">
+                <span class="icon triangle"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 6l7 12H5z" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/></svg></span>
+                <span class="label">Options</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="browser-layer" class="screen-layer browser-view" style="display: none; opacity: 0;">
+        <div class="browser-header">
+            <div class="ps2-logo">PS2</div>
+        </div>
+
+        <div class="browser-content">
+            <div class="browser-orb"></div>
+            <div class="game-list" style="display:none;"></div>
+            <div class="no-data-msg">There is no data.</div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-item" data-action="back">
+                <span class="icon circle"><svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="3" fill="none"/></svg></span>
+                <span class="label">Back</span>
+            </div>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+      "imports": {
+        "app": "./app.js"
+      }
+    }
+    </script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
